@@ -69,7 +69,7 @@ export function Doctor() {
             <h3 className="display mt-4 text-[clamp(1.4rem,2.2vw,1.9rem)]">{d.proTitle}</h3>
             <p className="mt-3 text-white/70">{d.proText}</p>
           </div>
-          <a href={whatsappHref(d.proWhatsapp)} target="_blank" rel="noopener noreferrer" className="btn-light shrink-0 self-start lg:self-center">
+          <a href={whatsappHref(d.proWhatsapp, brand.whatsappDoctorNumber)} target="_blank" rel="noopener noreferrer" className="btn-light shrink-0 self-start lg:self-center">
             <MessageCircle className="size-4" aria-hidden="true" />
             {d.proCta}
           </a>

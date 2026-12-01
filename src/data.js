@@ -33,7 +33,7 @@ export const clinics = [
   { id: 'bcn', city: 'Barcelona', name: 'Clínica Dental Dr. Uribe Echevarría', href: 'https://maps.app.goo.gl/pN1afryhSuCJ7Xny9', main: true },
   { id: 'cornella', city: 'Cornellà', name: 'Clínica Dental Pérez Marquina', href: 'https://maps.app.goo.gl/ZFz2SNVMTFmsGdau9' },
   { id: 'gava', city: 'Gavà', name: 'Clínica Dental Dra. Patricia Pérez', href: 'https://maps.app.goo.gl/nJ4ToxiSvijDn25S8' },
-  { id: 'badalona', city: 'Badalona', name: 'Digest Clínica Dental', href: 'https://maps.app.goo.gl/tDd71gYkkHndEmQJ7' },
+  { id: 'badalona', city: 'Badalona', name: 'COP Dental', href: 'https://maps.app.goo.gl/kK3teisbU1a6v8pJ9' },
 ]
 
 // REVISAR: la web actual dice "6 clínicas" pero solo lista 4
@@ -45,8 +45,9 @@ export const stats = [
 ]
 
 // Casos clínicos: fotos del cliente, recortadas para que cada par coincida en el comparador.
-// REVISAR: confirmar el consentimiento de cada paciente y que cada par sea de la misma persona (el par caso-5, que se ve como "Caso 3", no lo parece).
-export const cases = [3, 4, 5, 6, 7].map((n) => ({
+// El cliente confirmó que todos los pacientes han firmado el consentimiento.
+// REVISAR: que cada par sea de la misma persona (el par caso-5, que se ve como "Caso 4", no lo parece).
+export const cases = [3, 8, 9, 5, 6].map((n) => ({
   before: `/img/casos/caso-${n}-antes.webp`,
   after: `/img/casos/caso-${n}-despues.webp`,
 }))

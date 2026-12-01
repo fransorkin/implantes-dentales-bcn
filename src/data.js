@@ -9,6 +9,8 @@ export const brand = {
   phoneHref: 'tel:+34697427707',
   // REVISAR: la web actual no indica el número de WhatsApp; se usa el teléfono principal
   whatsappNumber: '34697427707',
+  // WhatsApp del Dr. Uribe Echevarría, para dentistas que piden el portfolio
+  whatsappDoctorNumber: '34673197969',
   clinicPhone: '+34 931 14 66 89',
   clinicPhoneHref: 'tel:+34931146689',
   address: 'Carrer de Sant Gervasi de Cassoles, 49',
@@ -17,10 +19,12 @@ export const brand = {
   reviewsHref: 'https://www.google.com/search?q=clinica+dr+uribe+echevarria',
   instagram: 'https://www.instagram.com/implantesdentalesbcn/',
   instagramDoctor: 'https://www.instagram.com/druribeechevarria',
+  // Reel que aparece junto a las reseñas
+  instagramReel: 'https://www.instagram.com/reel/DRjxgugjO3A/',
   facebookDoctor: 'https://www.facebook.com/dr.uribeechevarria',
 }
 
-export const whatsappHref = (text) => `https://wa.me/${brand.whatsappNumber}?text=${encodeURIComponent(text)}`
+export const whatsappHref = (text, number = brand.whatsappNumber) => `https://wa.me/${number}?text=${encodeURIComponent(text)}`
 
 export const treatmentImages = {
   implantes: '/img/implante-unitario.webp',

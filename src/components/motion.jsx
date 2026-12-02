@@ -65,7 +65,8 @@ export const item = {
 
 export function CountUp({ value, prefix = '', suffix = '', plain = false }) {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-60px' })
+  // Solo margen vertical: un margen lateral deja fuera las cifras de la columna izquierda en móvil
+  const inView = useInView(ref, { once: true, margin: '-60px 0px' })
   const reduce = useReducedMotion()
   const mv = useMotionValue(plain ? value - 30 : 0)
   const text = useTransform(mv, (v) => {

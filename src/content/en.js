@@ -5,12 +5,12 @@ export default {
       'Advanced implant dentistry in Barcelona with Dr. Diego Uribe Echevarría. All-on-4 and All-on-6 with immediate loading, 3D planning and guided surgery. First visit free of charge.',
   },
   nav: [
-    ['Treatments', '#tratamientos'],
-    ['Method', '#metodo'],
     ['Specialist', '#doctor'],
+    ['Treatments', '#tratamientos'],
     ['Cases', '#casos'],
     ['Reviews', '#testimonios'],
     ['Clinics', '#clinicas'],
+    ['Method', '#metodo'],
     ['FAQ', '#faq'],
   ],
   ui: {

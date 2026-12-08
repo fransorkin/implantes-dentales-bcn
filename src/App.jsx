@@ -1,10 +1,10 @@
 import { MotionConfig, motion, useScroll, useSpring } from 'motion/react'
 import { Clinics, Contact, Faq, Footer, MobileBar } from './components/Contact'
-import { BeforeAfter, Doctor, Testimonials } from './components/Doctor'
+import { BeforeAfter, Doctor, Portfolio, Testimonials } from './components/Doctor'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import { LanguageProvider } from './i18n'
-import { Method, Pains, Treatments } from './components/Treatments'
+import { Pains, Treatments } from './components/Treatments'
 
 function ScrollProgress() {
   const { scrollYProgress } = useScroll()
@@ -20,15 +20,15 @@ export default function App() {
       <Header />
       <main id="main">
         <Hero />
+        <Doctor />
         <Pains />
         <Treatments />
-        <Method />
-        <Doctor />
         <BeforeAfter />
         <Testimonials />
         <Clinics />
         <Faq />
         <Contact />
+        <Portfolio />
       </main>
       <Footer />
       <MobileBar />

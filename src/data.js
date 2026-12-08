@@ -22,7 +22,24 @@ export const brand = {
   // Reel que aparece junto a las reseñas
   instagramReel: 'https://www.instagram.com/reel/DRjxgugjO3A/',
   facebookDoctor: 'https://www.facebook.com/dr.uribeechevarria',
+  // Solo en alemán: contacto de Gesine (ver applyContact)
+  email: '',
 }
+
+// En la web en alemán, el teléfono, el WhatsApp y el email de contacto son los de Gesine.
+const contactByLang = {
+  default: { phone: '+34 697 427 707', phoneHref: 'tel:+34697427707', whatsappNumber: '34697427707', email: '' },
+  de: { phone: '+34 675 96 18 51', phoneHref: 'tel:+34675961851', whatsappNumber: '34675961851', email: 'gesine@druribeechevarria.com' },
+}
+
+export const gesine = {
+  phone: '+34 675 96 18 51',
+  phoneHref: 'tel:+34675961851',
+  whatsappNumber: '34675961851',
+  email: 'gesine@druribeechevarria.com',
+}
+
+export const applyContact = (lang) => Object.assign(brand, contactByLang[lang] || contactByLang.default)
 
 export const whatsappHref = (text, number = brand.whatsappNumber) => `https://wa.me/${number}?text=${encodeURIComponent(text)}`
 
@@ -36,7 +53,7 @@ export const treatmentImages = {
 export const clinics = [
   { id: 'bcn', city: 'Barcelona', name: 'Clínica Dental Dr. Uribe Echevarría', href: 'https://maps.app.goo.gl/pN1afryhSuCJ7Xny9', main: true },
   { id: 'cornella', city: 'Cornellà', name: 'Clínica Dental Pérez Marquina', href: 'https://maps.app.goo.gl/ZFz2SNVMTFmsGdau9' },
-  { id: 'gava', city: 'Gavà', name: 'Clínica Dental Dra. Patricia Pérez', href: 'https://maps.app.goo.gl/nJ4ToxiSvijDn25S8' },
+  { id: 'gava', city: 'Gavà', name: 'Clínica Dental Pérez Marquina', href: 'https://maps.app.goo.gl/nJ4ToxiSvijDn25S8' },
   { id: 'badalona', city: 'Badalona', name: 'COP Dental', href: 'https://maps.app.goo.gl/kK3teisbU1a6v8pJ9' },
 ]
 

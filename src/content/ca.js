@@ -5,12 +5,12 @@ export default {
       "Implantologia avançada a Barcelona amb el Dr. Diego Uribe Echevarría. All-on-4 i All-on-6 amb càrrega immediata, planificació 3D i cirurgia guiada. Primera visita gratuïta.",
   },
   nav: [
-    ['Tractaments', '#tratamientos'],
-    ['Mètode', '#metodo'],
     ['Especialista', '#doctor'],
+    ['Tractaments', '#tratamientos'],
     ['Casos', '#casos'],
     ['Opinions', '#testimonios'],
     ['Clíniques', '#clinicas'],
+    ['Mètode', '#metodo'],
     ['Preguntes', '#faq'],
   ],
   ui: {

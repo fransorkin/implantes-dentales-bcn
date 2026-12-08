@@ -5,12 +5,12 @@ export default {
       'Moderne Implantologie in Barcelona mit Dr. Diego Uribe Echevarría. All-on-4 und All-on-6 mit Sofortbelastung, 3D-Planung und navigierter Chirurgie. Erstberatung kostenlos.',
   },
   nav: [
-    ['Behandlungen', '#tratamientos'],
-    ['Methode', '#metodo'],
     ['Spezialist', '#doctor'],
+    ['Behandlungen', '#tratamientos'],
     ['Fälle', '#casos'],
     ['Bewertungen', '#testimonios'],
     ['Kliniken', '#clinicas'],
+    ['Methode', '#metodo'],
     ['FAQ', '#faq'],
   ],
   ui: {

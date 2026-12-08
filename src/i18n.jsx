@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { applyContact } from './data'
 import ca from './content/ca'
 import de from './content/de'
 import en from './content/en'
@@ -32,6 +33,8 @@ const LangContext = createContext(null)
 
 export function LanguageProvider({ children }) {
   const [lang, setLang] = useState(initialLang)
+  // Se aplica durante el render para que todos los componentes lean ya el contacto del idioma
+  applyContact(lang)
 
   useEffect(() => {
     const t = dictionaries[lang]

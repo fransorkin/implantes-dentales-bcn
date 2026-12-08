@@ -1,9 +1,10 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
-import { ArrowUpRight, Check, MapPin, MessageCircle, Phone, Plus } from 'lucide-react'
+import { ArrowUpRight, Check, Mail, MapPin, MessageCircle, Phone, Plus } from 'lucide-react'
 import { useState } from 'react'
-import { brand, clinics, whatsappHref } from '../data'
-import { useT } from '../i18n'
+import { brand, clinics, gesine, whatsappHref } from '../data'
+import { useLang, useT } from '../i18n'
 import { Logo } from './Header'
+import { MethodCard } from './MethodCard'
 import { MaskText, Reveal, ease, item, stagger } from './motion'
 import { Eyebrow, Leaf } from './Treatments'
 
@@ -18,6 +19,20 @@ export const goToForm = (ev) => {
     form.scrollIntoView({ behavior: 'instant', block: 'start' })
     form.querySelector('input')?.focus({ preventScroll: true })
   }, 50)
+}
+
+// Salta a una sección del menú. Salto directo por el mismo motivo que goToForm,
+// dejando sitio para la cabecera fija (y un poco más para la tarjeta del método).
+export const goToSection = (ev, href, before) => {
+  if (!href || href.charAt(0) !== '#') return
+  ev?.preventDefault()
+  before?.()
+  setTimeout(() => {
+    const target = document.getElementById(href.slice(1))
+    if (!target) return
+    const top = target.getBoundingClientRect().top + window.scrollY - (href === '#metodo' ? 100 : 84)
+    window.scrollTo({ top: Math.max(0, top), behavior: 'instant' })
+  }, 80)
 }
 
 export function Clinics() {
@@ -80,8 +95,8 @@ export function Faq() {
   return (
     <section id="faq" aria-label={f.eyebrow} className="bg-white py-28 sm:py-40">
       <div className="container-x grid gap-14 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <div className="lg:sticky lg:top-32">
+        <div className="lg:col-span-5">
+          <div>
             <Reveal>
               <Eyebrow>{f.eyebrow}</Eyebrow>
             </Reveal>
@@ -97,9 +112,10 @@ export function Faq() {
                 {f.otherLink}
               </a>
             </Reveal>
+            <MethodCard />
           </div>
         </div>
-        <ul className="border-t border-line lg:col-span-7 lg:col-start-6">
+        <ul className="border-t border-line lg:col-span-6 lg:col-start-7">
           {f.items.map((it, i) => {
             const isOpen = open === i
             return (
@@ -197,6 +213,41 @@ function Choices({ legend, name, options, error }) {
   )
 }
 
+// Solo en la web en alemán: contacto directo con Gesine
+function GesineCard() {
+  const { lang } = useLang()
+  if (lang !== 'de') return null
+  return (
+    <div className="gs-card">
+      <div className="gs-head">
+        <img src="/img/gesine.jpg" alt="Gesine" width="72" height="72" loading="lazy" className="gs-photo" />
+        <div>
+          <p className="gs-eyebrow">Kontakt mit Gesine</p>
+          <p className="gs-title">Zahnbehandlung in Barcelona mit deutscher Begleitung</p>
+        </div>
+      </div>
+      <div className="gs-links">
+        <a href={gesine.phoneHref}>
+          <Phone className="size-4" aria-hidden="true" />
+          <span className="tabular-nums">{gesine.phone}</span>
+        </a>
+        <a href={`mailto:${gesine.email}`}>
+          <Mail className="size-4" aria-hidden="true" />
+          <span>{gesine.email}</span>
+        </a>
+        <a
+          href={whatsappHref('Hallo Gesine, ich interessiere mich für eine Zahnbehandlung in Barcelona.', gesine.whatsappNumber)}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <MessageCircle className="size-4" aria-hidden="true" />
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  )
+}
+
 export function Contact() {
   const t = useT()
   const c = t.contact
@@ -284,6 +335,7 @@ export function Contact() {
               <p className="font-medium">{c.whatsappCta}</p>
             </a>
           </Reveal>
+          <GesineCard />
         </div>
 
         <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
@@ -421,7 +473,7 @@ export function Footer() {
             <ul className="mt-5 grid grid-cols-2 gap-3 text-sm text-white/75 md:grid-cols-1">
               {t.nav.map(([l, h]) => (
                 <li key={h}>
-                  <a href={h} className="hover:text-white">
+                  <a href={h} onClick={(ev) => goToSection(ev, h)} className="hover:text-white">
                     {l}
                   </a>
                 </li>
@@ -442,6 +494,11 @@ export function Footer() {
               <a href={brand.clinicPhoneHref} className="tabular-nums hover:text-white">
                 {brand.clinicPhone}
               </a>
+              {brand.email && (
+                <a href={`mailto:${brand.email}`} className="hover:text-white">
+                  {brand.email}
+                </a>
+              )}
             </address>
             <div className="mt-6 flex flex-wrap gap-x-4 gap-y-2 whitespace-nowrap text-sm">
               <a href={brand.instagram} target="_blank" rel="noopener noreferrer" className="text-white/75 hover:text-white">

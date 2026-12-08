@@ -3,7 +3,7 @@ import { Menu, Phone, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { brand } from '../data'
 import { useT } from '../i18n'
-import { goToForm } from './Contact'
+import { goToForm, goToSection } from './Contact'
 import LanguageSwitcher from './LanguageSwitcher'
 import { ease } from './motion'
 
@@ -77,7 +77,7 @@ export default function Header() {
             <ul className="flex items-center gap-1 text-[0.9rem] font-medium text-ink/75">
               {t.nav.map(([label, href]) => (
                 <li key={href}>
-                  <a href={href} className="rounded-full px-4 py-2 whitespace-nowrap transition-colors duration-200 hover:text-brand">
+                  <a href={href} onClick={(ev) => goToSection(ev, href)} className="rounded-full px-4 py-2 whitespace-nowrap transition-colors duration-200 hover:text-brand">
                     {label}
                   </a>
                 </li>
@@ -157,7 +157,7 @@ export default function Header() {
                   className="overflow-hidden border-b border-white/[0.08]"
                   variants={{ hidden: { opacity: 0, y: 30 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease } } }}
                 >
-                  <a href={href} onClick={() => setOpen(false)} className="flex items-baseline justify-between py-3.5">
+                  <a href={href} onClick={(ev) => goToSection(ev, href, () => setOpen(false))} className="flex items-baseline justify-between py-3.5">
                     <span className="display text-3xl">{label}</span>
                   </a>
                 </motion.li>

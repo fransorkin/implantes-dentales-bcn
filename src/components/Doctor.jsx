@@ -67,7 +67,16 @@ export function Doctor() {
         </div>
       </div>
 
-      <div className="container-x mt-16 sm:mt-20">
+    </section>
+  )
+}
+
+// Apartado para dentistas: piden el portfolio por WhatsApp al doctor. Va al final de la página.
+export function Portfolio() {
+  const d = useT().doctor
+  return (
+    <section id="portfolio" aria-label={d.proEyebrow} className="bg-porcelain py-[4.5rem]">
+      <div className="container-x">
         <Reveal className="flex flex-col gap-6 rounded-3xl bg-ink p-7 text-white sm:p-10 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
           <div className="max-w-2xl">
             <p className="eyebrow flex items-center gap-2 text-brand-soft">

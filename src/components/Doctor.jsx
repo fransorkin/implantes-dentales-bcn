@@ -15,19 +15,27 @@ export function Doctor() {
     <section id="doctor" aria-label={d.eyebrow} className="bg-porcelain py-24 sm:py-32">
       <div className="container-x grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
         <Reveal className="lg:col-span-5">
-          <figure className="relative mx-auto max-w-md overflow-hidden rounded-3xl bg-ink">
-            <img
-              src="/img/dr-diego.jpg"
-              alt={brand.doctor}
-              width="400"
-              height="440"
-              loading="lazy"
-              className="aspect-[400/410] w-full object-cover object-top"
-            />
-            <figcaption className="absolute inset-x-3 bottom-3 rounded-2xl bg-white px-5 py-3.5 text-ink">
-              <span className="block text-[0.95rem] font-semibold">{brand.doctor}</span>
-              <span className="mt-0.5 block text-xs text-muted">{d.location}</span>
-            </figcaption>
+          <figure className="relative mx-auto max-w-md">
+            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) minmax(0,1fr)', gap: '12px' }}>
+              <img
+                src="/img/dr-diego-traje.jpg"
+                alt={brand.doctor}
+                width="720"
+                height="960"
+                loading="lazy"
+                className="w-full rounded-3xl object-cover object-top"
+                style={{ aspectRatio: '3/4' }}
+              />
+              <img
+                src="/img/dr-diego-bata.jpg"
+                alt={`${brand.doctor} en la clínica`}
+                width="720"
+                height="960"
+                loading="lazy"
+                className="w-full rounded-3xl object-cover object-top"
+                style={{ aspectRatio: '3/4', marginTop: '40px' }}
+              />
+            </div>
           </figure>
         </Reveal>
 
